@@ -140,6 +140,7 @@ https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" | sudo 
 | --- | --- | --- | --- | --- |
 |Real mode	| 15s	| 5min	| 15min	| every 10min|
 |Demo mode |	5s |	10s |	15s |	every 60s|
+
 The weather inputs only change once an hour, so predicting more often than that wouldn't help.
 
 
