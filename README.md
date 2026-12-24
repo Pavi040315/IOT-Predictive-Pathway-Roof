@@ -44,15 +44,15 @@ iii. Data
 ## Files in this Repository
  ---                              ---
 | firmware/cpc357_project.ino |  ESP32 code |
-| train_model.py               | downloads weather history and trains the model |
-| rain_features.py             | builds the model inputs and runs predict_now() |
-| rain_model.joblib            | the trained model (so you don't have to retrain) |
-| model_report.md              | training results |
-| decision_engine.py           | the rules + MQTT, runs 24/7 on the VM |
-| dashboard.py                 | Streamlit dashboard |
-| deploy/                      | systemd service files |
-| images/                      | diagrams, charts and photos |
-| requirements.txt            |  Python packages |
+| train_model.py | downloads weather history and trains the model |
+| rain_features.py | builds the model inputs and runs predict_now() |
+| rain_model.joblib | the trained model (so you don't have to retrain) |
+| model_report.md | training results |
+| decision_engine.py | the rules + MQTT, runs 24/7 on the VM |
+| dashboard.py | Streamlit dashboard |
+| deploy/ | systemd service files |
+| images/ | diagrams, charts and photos |
+| requirements.txt |  Python packages |
 
 
 
