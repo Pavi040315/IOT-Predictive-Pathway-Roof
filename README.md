@@ -143,7 +143,7 @@ https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" | sudo 
 
 The weather inputs only change once an hour, so predicting more often than that wouldn't help.
 
-
+## The rain prediction model
 
 
 
