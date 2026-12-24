@@ -126,7 +126,7 @@ https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" | sudo 
 
 ## How the roof decides
 |Situation |	What happens |
-| --- | --- | --- |
+| --- | --- | 
 |Wet and rain predicted	| Close straight away |
 |Wet, but no rain predicted	| Wait a few seconds to make sure it's real rain, not a splash, then close. If it dries first, ignore it |
 |Dry, rain predicted, roof open |	Yellow LED warning (PREPARE) |
