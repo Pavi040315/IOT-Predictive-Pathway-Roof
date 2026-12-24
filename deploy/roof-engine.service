@@ -1,0 +1,15 @@
+[Unit]
+Description=Predictive Pathway Roof decision engine
+After=network-online.target mosquitto.service mongod.service
+Wants=network-online.target
+
+[Service]
+User=pavithran040315
+WorkingDirectory=/home/pavithran040315/roof
+ExecStart=/home/pavithran040315/roof/venv/bin/python decision_engine.py
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

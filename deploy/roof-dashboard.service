@@ -1,0 +1,13 @@
+[Unit]
+Description=Predictive Pathway Roof Dashboard
+After=network-online.target mongod.service mosquitto.service
+
+[Service]
+User=pavithran040315
+WorkingDirectory=/home/pavithran040315/roof
+ExecStart=/home/pavithran040315/roof/venv/bin/streamlit run dashboard.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
