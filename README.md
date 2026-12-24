@@ -144,13 +144,39 @@ https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" | sudo 
 The weather inputs only change once an hour, so predicting more often than that wouldn't help.
 
 ## The rain prediction model
+- Question it answers: will there be at least 0.5 mm of rain in the next 2 hours at USM?
+Data used to train the model: hourly weather for USM (lat 5.3567, lon 100.3018) from 2021 to 2025.
+Inputs features (20): temperature, humidity, dew point spread, pressure and how it changed in the last 1–3 h, cloud cover, wind, time of day, month, and recent rain.
+Split: trained on 2021–2023, tuned on 2024 and tested on 2025 data.
+Model used: random forest, rain alert threshold 35% (chosen to catch around 80% of rainy hours).
 
+Results on 2025:
+|Metric	| Value|
+| --- | --- |
+|ROC-AUC |	0.839|
+|Recall |	0.772|
+|Precision	| 0.456|
 
+Model curves
 
+Honest limitation: the model is strongest when rain is already around, since recent rain is its most important input. For rain starting from completely dry conditions it catches about 46% of cases. That's why the rain sensor is still used: the prediction helps the roof get ready early and the sensor makes sure it closes when rain actually arrives.
 
+The dashboard also shows Open-Meteo's own forecast next to my model, for comparison only. The decisions use my model.
 
+## Running the demo
+Waiting for real rain isn't practical on camera, so:
+1. Change to the roof/mode MQTT topic and set demo command so the timers are in seconds not in minutes.
+2. Use roof/override topic to set the forecast:
+- clear: act like no rain is predicted
+- rain: act like rain is predicted
+- auto: use the real model again
+- manual: pause the engine so roof/cmd topic can be used manually by sending OPEN/PREPARE/CLOSE commands
+3. Use a few drops of water on the sensor plate to simulate the "rain".
 
-
+## Limitations and future work
+- The MQTT broker has no password right now. Next step: username/password and TLS.
+- More sensors (humidity, wind, light) on the microcontroller itself could improve the rain prediction.
+- Retrain the model regularly with newer weather data.
 
 
 
