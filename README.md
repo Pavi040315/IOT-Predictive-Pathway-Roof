@@ -42,7 +42,8 @@ iii. Data
 - Open-Meteo: historical hourly weather for training and live hourly weather for predictions
 
 ## Files in this Repository
- ---                              ---
+| File | Purpose | 
+| --- | --- |
 | firmware/cpc357_project.ino |  ESP32 code |
 | train_model.py | downloads weather history and trains the model |
 | rain_features.py | builds the model inputs and runs predict_now() |
