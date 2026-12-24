@@ -1,7 +1,35 @@
 # Predictive Pathway Roof
-An IoT project that serves as a automated roof not just upon detecting water droplets on the rain sensor but also predicts rain by predicting rain precipitation using its own prediction model. This project supports SDG 11 by making the city pathways much safer and resilient.
+An IoT project that serves as a automated roof not just upon detecting water droplets on the rain sensor but also predicts rain by predicting rain precipitation using its own prediction model. This project supports SDG 11 by making the city pathways much safer and resilient. It uses a rain sensor and servo motor on an ESP32 NodeMCU-32s together with a rain prediction model I trained myself where both connected through MQTT to a Google Cloud VM.
+
+## Cardboard Model of the Walkway
 ![Model](images/iot_model.jpg)
 
 At USM, a lot of walkways between buildings are open or only partly covered and the recently rain in Penang often comes suddenly. A normal automatic roof with a rain sensor only reacts after the rain has already started, so people walking through still get wet in the first few seconds. So instead of only reacting to the sensor, this system also runs its own rain prediction model trained on five years of local weather data, and it uses both sensor and prediction model to decide when to close and reopen the walkway roof as the model predicts whether will it rain in the next 2 hours and gets ready early.
 
+## How it Works
 ![Architecture](images/System_Architecture.png)
+1. The rain sensor send signal to ESP32 whether it is wet or dry.
+2. The ESP32 sends the signal to cloud every 2s over MQTT protocol.
+3. On the Google cloud VM, the decision engine receives and processes the sensor data and asks the predictive model whether will it rain in next 2 hours.
+4. Based on both sensor data and cloud engine decision, the MQTT protocol command will be sent back whether to keep the roof open, close or prepare to close the roof.
+5. The servo motor connected to the roof moves and respective LED light lights up upon receiving the data from ESP32.
+6. Every reading, prediction and decision is saved in MongoDB and the dashboard shows the data in live.
+If the ESP32 loses the cloud for more than 10 seconds and the sensor is wet, it closes the roof on its own, so the walkway is still protected when the network is down.
+
+
+## Hardware 
+| Component | Usage | ESP32 pin |
+| --- | --- | --- |
+| NodeMCU-32S (ESP32) | Main controller, Wi-Fi + MQTT | - |
+| FC-37 rain plate + LM393 module | Detects water (digital output, LOW = wet) | GPIO 23 |
+| SG90 servo | Opens and closes the roof flap | GPIO 17 |
+| Green LED | Indicate roof opening | GPIO 25 |
+| Yellow LED | Indicate rain predicted in 2hrs (warning signal) | GPIO 26 |
+| Red LED | Indicate roof closed | GPIO 27 |
+| Breadboard, jumper wires, 220 Ω resistors | Wiring | - |
+
+
+
+
+
+
