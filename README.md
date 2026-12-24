@@ -117,12 +117,38 @@ https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" | sudo 
 ## MQTT Topics
 |Topic |	From → To |	Message|
 | --- | --- | --- |
-|roof/telemetry	| ESP32 → engine |	JSON every 2 s, e.g. {"rain":0,"roof":"OPEN","prepare":0,"mode":"cloud","rssi":-27,"uptime":319}|
+|roof/telemetry	| ESP32 → engine |	JSON every 2 s, example: {"rain":0,"roof":"OPEN","prepare":0,"mode":"cloud","rssi":-27,"uptime":319}|
 |roof/status |	ESP32 → engine |	online, or offline (sent by the broker as a Last Will if the ESP32 drops)|
 |roof/cmd |	engine → ESP32	| OPEN, CLOSE, PREPARE |
-|roof/mode |	user → engine |	demo or real (which timers to use)|
+|roof/mode |	user → engine |	demo or real (waiting time changes for each mode) example: in demo mode is 10s whereas in real mode is 15min|
 |roof/override |	user → engine |	auto, rain, clear or manual |
 |roof/engine	| engine → anyone |	current engine state (retained) |
+
+## How the roof decides
+|Situation |	What happens|
+|Wet and rain predicted	Close straight away|
+|Wet, but no rain predicted	| Wait a few seconds to make sure it's real rain, not a splash, then close. If it dries first, ignore it|
+|Dry, rain predicted, roof open	Yellow LED warning (PREPARE)|
+|Rain no longer predicted	| Clear the warning|
+|Closed, dry and no rain predicted |	Reopen after a short hold|
+|Closed and dry for a long time, even if rain is still predicted	| Reopen anyway (max wait), so the walkway is never closed for nothing|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
