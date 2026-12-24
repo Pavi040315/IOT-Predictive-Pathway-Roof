@@ -91,9 +91,10 @@ https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" | sudo 
 5. Train the model
 - This step is optional because rain_model.joblib is already included
 - python train_model.py
-- This downloads 2021–2025 weather data from WHERE?????? and train a new model along with model_report as markdown file.
+- This downloads 2021–2025 weather data from Open-Meteo's Historical Weather API (https://archive-api.open-meteo.com/v1/archive) and train a new model along with model_report as markdown file.
 
-6. Run the engine and dashboard as services WHY????????
+6. Run the engine and dashboard as services
+- Run them as services so that they can keep run after I close SSH, they restart by themselves if they crash and start automatically when the VM reboots.
 - sudo cp deploy/*.service /etc/systemd/system/
 - sudo systemctl daemon-reload
 - sudo systemctl enable --now roof-engine roof-dashboard
