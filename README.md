@@ -97,11 +97,32 @@ https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" | sudo 
 - sudo cp deploy/*.service /etc/systemd/system/
 - sudo systemctl daemon-reload
 - sudo systemctl enable --now roof-engine roof-dashboard
-systemctl status roof-engine roof-dashboard
-journalctl -u roof-engine -f
+- systemctl status roof-engine roof-dashboard
+- journalctl -u roof-engine -f
 
+7. Flash the ESP32
+- Install the ESP32 board package and the PubSubClient and ESP32Servo libraries in Arduino IDE.
+- Open the firmware file cpc357_project.ino.
+- Change YOUR_WIFI_NAME, YOUR_WIFI_PASSWORD and the MQTT host (your VM's IP).
+- Upload, then open the Serial Monitor at 115200 baud. You should see it connect to Wi-Fi and MQTT.
 
+8. Open the dashboard
+- htto://<your-VM-IP>:8501
 
+## Problems I faced throughout the Project
+- eduroam doesn't work with the ESP32 (it needs a username/password login), so I used a hotspot.
+- Servo motor was not working properly as intended due to issue with motor itself, so i changed new motor. Initially I thought the MQTTX protocol couldn't properly communicate as the cloud is sending data every 2s.
+- The roof reopened right after I sent CLOSE command using MQTTX manually. In order to manually control the motor, need to set manual command to roof/override MQTT topic first in MQTTX application. Then, change to roof/cmd topic and can send OPEN/PREPARE/CLOSE commands. Later, should change back to auto command in roof/override MQTT topic to ensure the IoT runs as intended.
+
+## MQTT Topics
+|Topic |	From → To |	Message|
+| --- | --- | --- |
+|roof/telemetry	| ESP32 → engine |	JSON every 2 s, e.g. {"rain":0,"roof":"OPEN","prepare":0,"mode":"cloud","rssi":-27,"uptime":319}|
+|roof/status |	ESP32 → engine |	online, or offline (sent by the broker as a Last Will if the ESP32 drops)|
+|roof/cmd |	engine → ESP32	| OPEN, CLOSE, PREPARE |
+|roof/mode |	user → engine |	demo or real (which timers to use)|
+|roof/override |	user → engine |	auto, rain, clear or manual |
+|roof/engine	| engine → anyone |	current engine state (retained) |
 
 
 
