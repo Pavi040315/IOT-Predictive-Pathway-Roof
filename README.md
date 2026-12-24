@@ -16,7 +16,6 @@ At USM, a lot of walkways between buildings are open or only partly covered and 
 6. Every reading, prediction and decision is saved in MongoDB and the dashboard shows the data in live.
 If the ESP32 loses the cloud for more than 10 seconds and the sensor is wet, it closes the roof on its own, so the walkway is still protected when the network is down.
 
-
 ## Hardware 
 | Component | Usage | ESP32 pin |
 | --- | --- | --- |
@@ -28,7 +27,19 @@ If the ESP32 loses the cloud for more than 10 seconds and the sensor is wet, it 
 | Red LED | Indicate roof closed | GPIO 27 |
 | Breadboard, jumper wires, 220 Ω resistors | Wiring | - |
 
+## Software 
+i. On the ESP32
+- Arduino IDE with the ESP32 board package
+- Libraries: PubSubClient (MQTT) and ESP32Servo
 
+ii. On the cloud (Google Cloud Compute Engine)
+- VM: e2-medium, Ubuntu 22.04, zone asia-southeast1-b, static external IP
+- Mosquitto (MQTT broker)
+- MongoDB (database)
+- Python 3 in a virtual environment, packages in requirements.txt (mainly paho-mqtt, pymongo, streamlit, pandas, scikit-learn, joblib, requests)
+
+iii. Data
+- Open-Meteo: historical hourly weather for training and live hourly weather for predictions
 
 
 
