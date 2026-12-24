@@ -33,13 +33,25 @@ i. On the ESP32
 - Libraries: PubSubClient (MQTT) and ESP32Servo
 
 ii. On the cloud (Google Cloud Compute Engine)
-- VM: e2-medium, Ubuntu 22.04, zone asia-southeast1-b, static external IP
+- VM: e2-medium, Ubuntu 22.04, zone asia-southeast1-b
 - Mosquitto (MQTT broker)
 - MongoDB (database)
-- Python 3 in a virtual environment, packages in requirements.txt (mainly paho-mqtt, pymongo, streamlit, pandas, scikit-learn, joblib, requests)
+- Python in a virtual environment, packages in requirements.txt (mainly paho-mqtt, pymongo, streamlit, pandas, scikit-learn, joblib, requests)
 
 iii. Data
 - Open-Meteo: historical hourly weather for training and live hourly weather for predictions
+
+## Files in this Repository
+| firmware/cpc357_project.ino |  ESP32 code |
+| train_model.py               | downloads weather history and trains the model |
+| rain_features.py             | builds the model inputs and runs predict_now() |
+| rain_model.joblib            | the trained model (so you don't have to retrain) |
+| model_report.md              | training results |
+| decision_engine.py           | the rules + MQTT, runs 24/7 on the VM |
+| dashboard.py                 | Streamlit dashboard |
+| deploy/                      | systemd service files |
+| images/                      | diagrams, charts and photos |
+| requirements.txt            |  Python packages |
 
 
 
