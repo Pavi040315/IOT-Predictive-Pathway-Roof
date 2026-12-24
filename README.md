@@ -125,6 +125,7 @@ https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" | sudo 
 |roof/engine	| engine → anyone |	current engine state (retained) |
 
 ## How the roof decides
+### Situation
 |Situation |	What happens |
 | --- | --- | 
 |Wet and rain predicted	| Close straight away |
@@ -134,7 +135,12 @@ https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" | sudo 
 |Closed, dry and no rain predicted |	Reopen after a short hold |
 |Closed and dry for a long time, even if rain is still predicted	| Reopen anyway (max wait), so the walkway is never closed for nothing |
 
-
+### Timers
+|	|Confirm wet |	Hold before reopening |	Max wait |	New prediction|
+| --- | --- | --- | --- | --- |
+|Real mode	| 15s	| 5min	| 15min	| every 10min|
+|Demo mode |	5s |	10s |	15s |	every 60s|
+The weather inputs only change once an hour, so predicting more often than that wouldn't help.
 
 
 
