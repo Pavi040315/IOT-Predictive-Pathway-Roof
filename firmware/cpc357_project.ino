@@ -3,7 +3,7 @@
 #include <ESP32Servo.h>
 
 const char* WIFI_SSID = "Pavithran";
-const char* WIFI_PASS = "pavithran";
+const char* WIFI_PASS = "WIFI_PASS";
 const char* MQTT_HOST = "34.158.55.242"; //EDIT external ip
 const uint16_t MQTT_PORT = 1883;
 
