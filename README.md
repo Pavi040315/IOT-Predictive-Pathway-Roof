@@ -129,7 +129,7 @@ https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" | sudo 
 | --- | --- | --- |
 |Wet and rain predicted	Close straight away |
 |Wet, but no rain predicted	| Wait a few seconds to make sure it's real rain, not a splash, then close. If it dries first, ignore it |
-|Dry, rain predicted, roof open	Yellow LED warning (PREPARE) |
+|Dry, rain predicted, roof open |	Yellow LED warning (PREPARE) |
 |Rain no longer predicted	| Clear the warning |
 |Closed, dry and no rain predicted |	Reopen after a short hold |
 |Closed and dry for a long time, even if rain is still predicted	| Reopen anyway (max wait), so the walkway is never closed for nothing |
