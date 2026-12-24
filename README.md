@@ -1,5 +1,5 @@
 # Predictive Pathway Roof
-An IoT project that serves as a automated roof not just upon detecting water droplets on the rain sensor but also predicts rain by predicting rain precipitation using its own prediction model. This project supports SDG 11 by making the city pathways much safer and resilient. It uses a rain sensor and servo motor on an ESP32 NodeMCU-32s together with a rain prediction model I trained myself where both connected through MQTT to a Google Cloud VM.
+An IoT project that serves as a automated roof not just upon detecting water droplets on the rain sensor but also predicts rain by predicting rain precipitation using its own prediction model. This project supports SDG 11 by making the city pathways much safer and resilient. It uses a rain sensor and servo motor on an ESP32 NodeMCU-32s together with a rain prediction model (Random Forest algorithm) I trained myself where both connected through MQTT to a Google Cloud VM.
 
 ## Cardboard Model of the Walkway
 ![Model](images/iot_model.jpg)
@@ -54,6 +54,57 @@ iii. Data
 | deploy/ | systemd service files |
 | images/ | diagrams, charts and photos |
 | requirements.txt |  Python packages |
+
+## Project Setup
+1. Create Virtual Machine
+- Created VM (e2-medium, Ubuntu 22.04) in Google Cloud
+- Add a firewall rule that allows TCP 1883 for MQTT message protocol and TCP 8501 for dashboard.
+
+2. Install Mosquitto
+- sudo apt install -y mosquitto mosquitto-clients
+- Create /etc/mosquitto/conf.d/roof.conf with:
+    - listener 1883 0.0.0.0
+    - allow_anonymous true
+
+3. Install MongoDB
+- sudo apt-get install gnupg curl
+- Add the official MongoDB public GPG key for package verification: curl -fsSL https://pgp.mongodb.com/server-9.asc | \ sudo gpg -o /usr/share/keyrings/mongodb-server-9.gpg \ --dearmor
+- Add MongoDB repository for Ubuntu 24.04:  echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-9.gpg ]
+https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" | sudo tee
+/etc/apt/sources.list.d/mongodb-org-9.0.list
+- then install MongoDB and Pymongo:
+  - sudo apt-get update
+  - sudo apt-get install -y mongodb-org
+  - sudo apt install -y python3-pymongo
+- Configure the system service management to start the DB:
+  - sudo systemctl daemon-reload
+  - sudo systemctl enable mongod
+  - sudo systemctl start mongod
+
+4. Get the code and Python packages
+- git clone https://github.com/Pavi040315/IOT-Predictive-Pathway-Roof.git ~/roof
+- cd ~/roof
+- python3 -m venv venv
+- source venv/bin/activate
+- pip install -r requirements.txt
+
+5. Train the model
+- This step is optional because rain_model.joblib is already included
+- python train_model.py
+- This downloads 2021–2025 weather data from WHERE?????? and train a new model along with model_report as markdown file.
+
+6. Run the engine and dashboard as services WHY????????
+- sudo cp deploy/*.service /etc/systemd/system/
+- sudo systemctl daemon-reload
+- sudo systemctl enable --now roof-engine roof-dashboard
+systemctl status roof-engine roof-dashboard
+journalctl -u roof-engine -f
+
+
+
+
+
+
 
 
 
